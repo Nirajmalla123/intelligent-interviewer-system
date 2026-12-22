@@ -1,8 +1,16 @@
 import { describe, expect, test } from "vitest";
-import { normalizeIntegrityReview, persistentMultipleFaces } from "./integrity";
+import { normalizeIntegrityReview, persistentMultipleFaces, reportSecurityEvents, type SecurityEventKind } from "./integrity";
 import { generateLocalFollowUp } from "./question-bank";
 
 describe("interview integrity rules", () => {
+  test("reports omit only background-voice heuristics and preserve all other events unchanged", () => {
+    const kinds: SecurityEventKind[] = ["multiple_faces", "possible_background_voice", "multiple_faces_cleared", "terminated", "identity_mismatch", "identity_verified", "identity_unavailable", "sustained_gaze_away", "possible_background_voice"];
+    const events = kinds.map((kind, index) => ({ eventKey: String(index), questionId: `question-${index}`, kind, observedAt: "2026-12-22T07:19:15Z", details: `Observation ${index}` }));
+    const visible = reportSecurityEvents(events);
+    expect(visible).toEqual([events[0], events[2], events[3], events[4], events[5], events[6], events[7]]);
+    expect(events).toHaveLength(9);
+    expect(reportSecurityEvents([events[1]!])).toEqual([]);
+  });
   test("multiple faces terminate only after 2 persistent seconds", () => {
     expect(persistentMultipleFaces(100, 2099)).toBe(false);
     expect(persistentMultipleFaces(100, 2100)).toBe(true);

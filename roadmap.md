@@ -4,7 +4,7 @@
 - [x] Monitor gaze and possible off-camera speech without changing existing termination rules
 - [x] Add response-grounded, non-repeating follow-ups and final-report integrity evidence
 - [x] Test integrity rules and verify authenticated reporting
-- [ ] Validate gaze, background-audio heuristics and multi-face monitoring with real participants (requires live camera and microphone scenarios)
+- [ ] Validate gaze and multi-face monitoring with real participants (requires live camera scenarios)
 
 - [x] Replace paid question generation with a local, topic-aware question bank and adaptive follow-ups
 - [x] Test unique question counts, difficulty, follow-ups and authenticated interview creation

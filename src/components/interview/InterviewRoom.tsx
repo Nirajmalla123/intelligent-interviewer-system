@@ -382,9 +382,7 @@ export function InterviewRoom({ interviewId, jobRole, questions, answeredQuestio
         let silentMs = 0;
         let elapsedMs = 0;
         let gazeMs = 0;
-        let backgroundMs = 0;
         let gazeLogged = false;
-        let backgroundLogged = false;
         clearTick();
         tickRef.current = setInterval(() => {
           if (pausedRef.current) return;
@@ -397,14 +395,9 @@ export function InterviewRoom({ interviewId, jobRole, questions, answeredQuestio
           setEmotion(faceRef.current?.liveDominantEmotion() ?? "neutral");
           const signals = faceRef.current?.liveIntegritySignals();
           gazeMs = signals?.gazeAway ? gazeMs + TICK_MS : 0;
-          backgroundMs = signals?.facePresent && signals.mouthStill && live > 0.08 ? backgroundMs + TICK_MS : 0;
           if (gazeMs >= 3000 && !gazeLogged) {
             gazeLogged = true;
             logEvent("sustained_gaze_away", "Eyes or head directed away for at least 3 seconds; may reflect normal thinking or accessibility needs.");
-          }
-          if (backgroundMs >= 2000 && !backgroundLogged) {
-            backgroundLogged = true;
-            logEvent("possible_background_voice", "Microphone activity with little visible mouth movement for 2 seconds. Possible off-camera audio; noise or quiet articulation may explain this. Speaker identity is not established.");
           }
 
           silentMs = live < SILENCE_LEVEL ? silentMs + TICK_MS : 0;

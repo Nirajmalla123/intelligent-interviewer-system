@@ -7,6 +7,10 @@ export interface SecurityEvent {
   observedAt: string;
   details: string;
 }
+/** Exclude the retired volume/mouth heuristic without deleting stored audit events. */
+export function reportSecurityEvents(events: SecurityEvent[]): SecurityEvent[] {
+  return events.filter((event) => event.kind !== "possible_background_voice");
+}
 export interface IntegrityReview {
   suspicionScore: number | null;
   confidence: "low" | "medium";
